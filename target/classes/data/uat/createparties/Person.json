@@ -1,0 +1,36 @@
+{
+  "classId": "com.cislapi.coreinsurance.core.person.Person",
+  "firstName": "Erika",
+  "name": "Mustermann",
+  "birthDate": "1985-10-05",
+  "genderIdentity": "W",
+  "addresses": [
+    {
+      "classId": "com.cislapi.coreinsurance.core.contact.Address",
+      "countryCode": "NL",
+      "postCode": "1051 NZ",
+      "city": "Amsterdam",
+      "street": "Waterkeringweg",
+      "streetNumber": "163",
+      "type": "HW",
+      "incompleteAddress": false
+    }
+  ],
+  "preferredContactChannels": [
+    {
+      "classId": "com.cislapi.coreinsurance.core.contact.PhoneChannel",
+      "preferability": "B",
+      "channelChannelType": "P",
+      "contactChannelType": "H",
+      "phoneNumber": "+49892444456",
+      "phoneChannelType": "H"
+    },
+    {
+      "classId": "com.cislapi.coreinsurance.core.contact.EmailChannel",
+      "preferability": "",
+      "channelChannelType": "P",
+      "contactChannelSign": "E",
+      "email": "m.mustermann@example.com"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "contractNumber": "NL20250712TEST",
+  "contractNumberType": "EXT",
+  "countryOfResidence": "NL",
+  "circumstances": "Something happened",
+  "claimTypeCode": "RG",
+  "applicationChannel": "AC6",
+  "productPackageId": "CZ393805276001",
+  "event": {
+    "eventCode": "XP018",
+    "eventDate": "2025-09-12",
+    "location": {
+      "countryCode": "ES",
+      "city": "Madrid"
+    }
+  },
+  "trip": {
+    "paymentMethod": "Visa"
+  },
+  "involvedPersons": [
+    {
+      "roles": [
+        "IN",
+        "IJ",
+        "BN",
+        "FP"
+      ],
+      "relationship": "Child",
+      "personId": "V20EAF84C2BA7C423D73EF64AEDC4B3B638F46AD79B6CA356A1B5239CB127F702D7A300CF8360F8746989B7B6581FECEE3"
+    }
+  ],
+  "form": {
+    "claimedAmount": {
+      "amount": 510.6,
+      "currency": "EUR"
+    },
+    "trip": {
+      "destinationCountry": "ES",
+      "bookingDate": "2022-07-31",
+      "departureDate": "2022-08-31",
+      "returnDate": "2022-09-01",
+      "price": {
+        "amount": 1000.11,
+        "currency": "EUR"
+      }
+    },
+    "additionalInsurance": {
+      "existent": false,
+      "description": "Additional insurance information"
+    }
+  }
+}

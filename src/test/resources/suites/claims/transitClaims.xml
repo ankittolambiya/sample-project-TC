@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Claims transition">
+
+    <test name="Claims transition Test">
+        <classes>
+            <class name="com.allianz.ta.vega.claims.transition.ClaimTransitionTest"/>
+            <class name="com.allianz.ta.vega.claims.transition.ClaimTransitionNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>

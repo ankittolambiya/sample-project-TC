@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="POST /search/claims">
+
+    <test name="POST Search Claims Test">
+        <classes>
+            <class name="com.allianz.ta.vega.claims.search.PostSearchClaimsTest"/>
+        </classes>
+    </test>
+
+    <test name="POST Search Claims Negative Test">
+        <classes>
+            <class name="com.allianz.ta.vega.claims.search.PostSearchClaimsNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>

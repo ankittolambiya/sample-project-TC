@@ -1,0 +1,73 @@
+{
+  "contractNumber": "CLAATA100000135",
+  "contractNumberType": "EXT",
+  "bpContractNumber": "UMAT2000001126",
+  "countryOfResidence": "ES",
+  "circumstances": "Something happened",
+  "claimTypeCode": "MA",
+  "applicationChannel": "AC1",
+  "productPackageId": "HS392227061001",
+  "event": {
+    "eventCode": "XP137",
+    "eventDate": "2021-05-02",
+    "location": {
+      "countryCode": "ES",
+      "city": "Madrid"
+    }
+  },
+  "trip": {
+    "paymentMethod": "Visa"
+  },
+  "involvedPersons": [
+    {
+      "roles": [
+        "IN",
+        "IJ",
+        "BN",
+        "FP"
+      ],
+      "relationship": "Child",
+      "personId": "V27BB9F391ADC9592FB7B4F89D1DB6AA4546C31192045E0C1543BBCD42F6C8F82EF5F27C0D7C813B9BEE6649ABB4254CF8"
+    }
+  ],
+  "form": {
+    "claimedAmount": {
+      "amount": 510.6,
+      "currency": "EUR"
+    },
+    "trip": {
+      "destinationCountry": "ES",
+      "bookingDate": "2022-07-31",
+      "returnDate": "2022-09-01",
+      "price": {
+        "amount": 1000.11,
+        "currency": "EUR"
+      },
+      "luggageDeliveryActualDate": "2022-12-24"
+    },
+    "insuredLuggage": [
+      {
+        "luggageCategory": "MEDIEQP",
+        "luggageItem": "PROSTHE",
+        "numberOfItems": 2,
+        "itemOwner": "V2BFD04729D06FB528F56011F2AB134F05A3D3CA6A5D1CB8933B79DBD77AD1BE5F306B49F531D499DDCB83A6CABB3C510B",
+        "price": {
+          "amount": 150,
+          "currency": "EUR"
+        },
+        "purchasePeriod": "B2A3"
+      },
+      {
+        "luggageCategory": "PHOAUDI",
+        "luggageItem": "CDDVD",
+        "numberOfItems": 1,
+        "itemOwner": "V2BFD04729D06FB528F56011F2AB134F05A3D3CA6A5D1CB8933B79DBD77AD1BE5F306B49F531D499DDCB83A6CABB3C510B",
+        "price": {
+          "amount": 46,
+          "currency": "EUR"
+        },
+        "purchaseDate": "2024-11-17"
+      }
+    ]
+  }
+}

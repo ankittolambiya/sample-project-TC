@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Document Download Link">
+
+    <test name="Get document download link">
+        <classes>
+            <class name="com.allianz.ta.vega.document.downloadlink.GetDocumentDownloadLinkTest"/>
+        </classes>
+    </test>
+
+    <test name="Get document download link negative">
+        <classes>
+            <class name="com.allianz.ta.vega.document.downloadlink.GetDocumentDownloadLinkNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>

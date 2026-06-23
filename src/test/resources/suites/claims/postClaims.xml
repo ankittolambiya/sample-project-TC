@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Post Claims">
+
+    <test name="Post Claims Test">
+        <classes>
+            <class name="com.allianz.ta.vega.claims.post.PostClaimsTest"/>
+            <class name="com.allianz.ta.vega.claims.post.PostClaimsNegativeTest"/>
+            <class name="com.allianz.ta.vega.claims.post.PostClaimsNonFunctionalTest"/>
+            <class name="com.allianz.ta.vega.claims.post.PostClaimsBusinessRuleValidationTest"/>
+        </classes>
+    </test>
+
+    <listeners>
+        <listener class-name="com.allianz.utils.listeners.SkipFactoryTestListener"/>
+    </listeners>
+</suite>

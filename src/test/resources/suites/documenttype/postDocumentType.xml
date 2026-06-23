@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Post DocumentType">
+    <test name="Post DocumentType Test">
+        <classes>
+            <class name="com.allianz.ta.vega.documenttype.DocumentTypeTest"/>
+        </classes>
+    </test>
+
+    <test name="Post DocumentType Negative Test">
+        <classes>
+            <class name="com.allianz.ta.vega.documenttype.DocumentTypeNegativeTest"/>
+        </classes>
+    </test>
+</suite>

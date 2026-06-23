@@ -1,0 +1,55 @@
+{
+  "contractNumber": "CLBATW200000455",
+  "contractNumberType": "EXT",
+  "bpContractNumber": "UMAT2000001126",
+  "countryOfResidence": "AT",
+  "circumstances": "Any description of the claim",
+  "claimTypeCode": "RT",
+  "applicationChannel": "AC1",
+  "productPackageId": "HS392227061001",
+  "event": {
+    "eventCode": "XP070",
+    "eventDate": "2022-03-10",
+    "location": {
+      "countryCode": "ES",
+      "city": "Madrid"
+    }
+  },
+  "involvedPersons": [
+    {
+      "roles": [
+        "IN",
+        "BN"
+      ],
+      "relationship": "Child",
+      "personId": "V2BF202798463D3699F1C41250C9DCE1063FBAD95D9BF3A1DF38C730D12D608282F5F27C0D7C813B9BEE6649ABB4254CF8"
+    }
+  ],
+  "trip": {
+    "paymentMethod": "Mastercard"
+  },
+  "form": {
+    "claimedAmount": {
+      "amount": 510.6,
+      "currency": "EUR"
+    },
+    "additionalInsurance": {
+      "existent": false,
+      "description": "No additional insurance"
+    },
+    "trip": {
+      "bookingDate": "2022-07-31",
+      "cancellationDate": "2022-08-02"
+    },
+    "diagnosis": {
+      "firstDateOfDiagnosis": "2022-07-25",
+      "medicalConsent": {
+        "provided": true
+      }
+    }
+  },
+  "automationConsent": {
+    "provided": true,
+    "consentDate": "2025-02-25"
+  }
+}

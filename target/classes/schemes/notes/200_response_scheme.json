@@ -1,0 +1,47 @@
+{
+  "type": "array",
+  "minItems": 0,
+  "items": {
+    "type": "object",
+    "properties": {
+      "noteCreationDateTime": {
+        "type": "string"
+      },
+      "category": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "comment": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "noteCreationDateTime",
+      "category",
+      "comment"
+    ],
+    "additionalProperties": false
+  },
+  "$schema": "http://json-schema.org/draft-04/schema#"
+}

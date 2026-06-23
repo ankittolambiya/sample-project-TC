@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Get documentRequirements">
+    <test name="Get Document Requirements Test">
+        <classes>
+            <class name="com.allianz.ta.vega.documentrequirements.get.GetDocumentRequirementsTest"/>
+        </classes>
+    </test>
+
+    <test name="Get Document Requirements Negative Test">
+        <classes>
+            <class name="com.allianz.ta.vega.documentrequirements.get.GetDocumentRequirementsNegativeTest"/>
+        </classes>
+    </test>
+</suite>

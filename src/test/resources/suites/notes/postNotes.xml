@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Post Notes">
+
+    <test name="Post Notes Test">
+        <classes>
+            <class name="com.allianz.ta.vega.notes.post.PostNotesTest"/>
+            <class name="com.allianz.ta.vega.notes.post.PostNotesNegativeTest"/>
+            <class name="com.allianz.ta.vega.notes.post.PostNotesNonFunctionalTest"/>
+        </classes>
+    </test>
+
+</suite>

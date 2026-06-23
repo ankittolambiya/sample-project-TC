@@ -1,0 +1,48 @@
+{
+  "contractNumber": "HS395924292",
+  "contractNumberType": "INT",
+  "claimTypeCode": "RR",
+  "countryOfResidence": "HS",
+  "circumstances": "Luggage was damaged yet another time x3",
+  "applicationChannel": "AC6",
+  "event": {
+    "eventCode": "XP002",
+    "eventDate": "2026-03-02",
+    "location": {
+      "countryCode": "AL",
+      "city": ""
+    }
+  },
+  "trip": {
+    "paymentMethod": "Other"
+  },
+  "involvedPersons": [
+    {
+      "roles": [
+        "IN",
+        "BN",
+        "FP",
+        "IJ"
+      ],
+      "personId": "V2708443B454BBFE597BC3DC43CEB55A3B08844792A0F0D9918CDAEC5D6CCA9929B21B14B670AFB5287223EE9C7038722B"
+    }
+  ],
+  "form": {
+    "claimedAmount": {
+      "amount": 510.6,
+      "currency": "EUR"
+    },
+    "additionalInsurance": {
+      "existent": false,
+      "description": "Additional insurance information"
+    },
+    "trip": {
+      "bookingDate": "2026-03-02",
+      "cancellationDate": "2026-06-02",
+      "rebookingFee": {
+        "amount": 500.0,
+        "currency": "EUR"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+    "formId": "Claim_Form_1",
+    "attributes": {
+        "eventCodes": [
+            "XP137"
+        ],
+        "claimTypeCodes": [
+            "MA"
+        ],
+        "countriesOfResidence": [
+            "ES"
+        ]
+    }
+}

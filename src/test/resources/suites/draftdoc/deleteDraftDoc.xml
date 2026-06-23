@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Delete draft document">
+
+    <test name="Delete draft document test">
+        <classes>
+            <class name="com.allianz.ta.vega.draftdoc.deletedraftdoc.DeleteDraftDocTest"/>
+            <class name="com.allianz.ta.vega.draftdoc.deletedraftdoc.DeleteDraftDocNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>

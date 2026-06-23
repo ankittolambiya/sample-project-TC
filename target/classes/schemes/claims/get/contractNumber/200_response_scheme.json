@@ -1,0 +1,111 @@
+{
+  "type": "array",
+  "minItems": 0,
+  "items": {
+    "type": "object",
+    "properties": {
+      "azClaimNumber": {
+        "type": "string"
+      },
+      "contractNumber": {
+        "type": ["string", "null"]
+      },
+      "bpContractNumber": {
+        "type": ["string", "null"]
+      },
+      "claimType": {
+        "type": "object",
+        "properties": {
+          "claimTypeCode": {
+            "type": ["string", "null"]
+          },
+          "description": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": [
+          "claimTypeCode",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "claimStatus": {
+        "type": "object",
+        "properties": {
+          "claimStatusCode": {
+            "type": ["string", "null"]
+          },
+          "description": {
+            "type": ["string", "null"]
+          },
+          "updateDate": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": [
+          "claimStatusCode",
+          "updateDate",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "event": {
+        "type": ["object", "null"],
+        "properties": {
+          "eventDate": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": [
+          "eventDate"
+        ],
+        "additionalProperties": false
+      },
+      "claimCreationDate": {
+        "type": ["string", "null"]
+      },
+      "claimClosingDate": {
+        "type": ["string", "null"]
+      },
+      "baseExcess": {
+        "type": ["object", "null"],
+        "properties": {
+          "amount": {
+            "type": ["number", "null"]
+          },
+          "currency": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "onlineSubmissionNumber": {
+        "type": ["string", "null"]
+      },
+      "policyStartDate": {
+        "type": ["string", "null"]
+      },
+      "policyEndDate": {
+        "type": ["string", "null"]
+      }
+    },
+    "required": [
+      "azClaimNumber",
+      "contractNumber",
+      "claimType",
+      "claimStatus",
+      "event",
+      "claimCreationDate",
+      "baseExcess",
+      "onlineSubmissionNumber",
+      "policyStartDate",
+      "policyEndDate"
+    ],
+    "additionalProperties": false
+  },
+  "$schema": "http://json-schema.org/draft-04/schema#"
+}

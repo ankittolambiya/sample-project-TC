@@ -1,0 +1,43 @@
+{
+  "formId": "Claim_Form_1",
+  "fields": [
+    {
+      "fieldName": "bookingDate",
+      "fieldLabel": "Date of booking",
+      "description": "Trip booking date that is related to the claim.",
+      "required": true,
+      "fieldType": "string",
+      "format": "date",
+      "example": "2022-07-31"
+    },
+    {
+      "fieldName": "luggageDeliveryActualDate",
+      "fieldLabel": "Actual date of luggage delivery",
+      "description": "Actual date when the luggage was returned to the claimant",
+      "required": true,
+      "fieldType": "string",
+      "format": "date",
+      "example": "2022-07-31"
+    },
+    {
+      "fieldName": "claimedAmount",
+      "fieldLabel": "Claimed amount",
+      "description": "The amount that needs to be claimed",
+      "required": true,
+      "fieldType": "number",
+      "format": "double",
+      "minimum": 0,
+      "example": 100
+    },
+    {
+      "fieldName": "claimedAmountCurrency",
+      "fieldLabel": "Currency",
+      "description": "Claimed amount currency in ISO 4217 format.",
+      "required": true,
+      "fieldType": "string",
+      "maxLength": 3,
+      "minLength": 3,
+      "example": "EUR"
+    }
+  ]
+}

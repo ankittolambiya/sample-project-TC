@@ -1,0 +1,46 @@
+{
+  "contractNumber": "C_250716_112331",
+  "contractNumberType": "EXT",
+  "countryOfResidence": "FR",
+  "circumstances": "Something happened",
+  "claimTypeCode": "RT",
+  "applicationChannel": "AC6",
+  "productPackageId": "CZ393805276001",
+  "event": {
+    "eventCode": "XP003",
+    "eventDate": "2025-09-12",
+    "location": {
+      "countryCode": "ES",
+      "city": "Madrid"
+    }
+  },
+  "trip": {
+    "paymentMethod": "Visa"
+  },
+  "involvedPersons": [
+    {
+      "roles": [
+        "IN",
+        "IJ",
+        "BN",
+        "FP"
+      ],
+      "relationship": "Child",
+      "personId": "V2D6E1D6387B525394A116F035782BFB0D2D0E5DC1522AB6278AFC68437B175DEE5DB9B4F567317729878525B0A7F986E8"
+    }
+  ],
+  "form": {
+    "claimedAmount": {
+      "amount": 510.6,
+      "currency": "EUR"
+    },
+    "trip": {
+      "bookingDate": "2022-07-31",
+      "cancellationDate": "2022-09-01"
+    },
+    "additionalInsurance": {
+      "existent": false,
+      "description": "Additional insurance information"
+    }
+  }
+}

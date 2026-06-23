@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "uploadLink": {
+      "type": "string"
+    },
+    "draftDocumentId": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "uploadLink",
+    "draftDocumentId"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-04/schema#"
+}

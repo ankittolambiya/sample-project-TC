@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Travel claims mgmt Smoke Test">
+
+    <parameter name="suite" value="SMOKE"></parameter>
+
+    <suite-files>
+        <suite-file path="allTests.xml"/>
+    </suite-files>
+
+    <groups>
+        <run>
+            <include name="SMOKE"/>
+        </run>
+    </groups>
+
+</suite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="POST /assessmentdetails">
+    <test name="POST Assessment Details Test">
+        <classes>
+            <class name="com.allianz.ta.vega.assessmentdetails.post.PostAssessmentDetailsTest"/>
+        </classes>
+    </test>
+
+    <test name="POST Assessment Details Negative Test">
+        <classes>
+            <class name="com.allianz.ta.vega.assessmentdetails.post.PostAssessmentDetailsNegativeTest"/>
+        </classes>
+    </test>
+</suite>

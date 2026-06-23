@@ -1,0 +1,14 @@
+{
+  "automaticPayment": false,
+  "invoice": {
+    "subCoverageSequenceNumber": 18164,
+    "benefitCode": "XC1",
+    "receiptDateTime": "2025-03-03T00:00",
+    "issuingDateTime": "2025-03-03T00:00",
+    "paymentData": {
+      "id": "V260C572F4B1ECD613668AE099386DC9D136E40B15A5E51CCC28EC0A1A4B89E7FEF4D44330F42A05903A10EA645A29F015",
+      "finalAmount": 1100,
+      "currency": "GBP"
+    }
+  }
+}

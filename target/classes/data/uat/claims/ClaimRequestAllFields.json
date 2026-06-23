@@ -1,0 +1,50 @@
+{
+  "contractNumber": "CLAATA100000135",
+  "contractNumberType": "EXT",
+  "bpContractNumber": "UMAT2000001126",
+  "countryOfResidence": "ES",
+  "circumstances": "Something happened",
+  "claimTypeCode": "MA",
+  "subCoverageTypeCode": "M02001",
+  "applicationChannel": "AC1",
+  "productPackageId": "HS392227061001",
+  "event": {
+    "eventCode": "XP137",
+    "eventDate": "2021-05-02",
+    "location": {
+      "countryCode": "ES",
+      "city": "Madrid"
+    }
+  },
+  "trip": {
+    "paymentMethod": "Visa"
+  },
+  "involvedPersons": [
+    {
+      "roles": [
+        "IN",
+        "IJ",
+        "BN",
+        "FP"
+      ],
+      "relationship": "Child",
+      "personId": "V27BB9F391ADC9592FB7B4F89D1DB6AA4546C31192045E0C1543BBCD42F6C8F82EF5F27C0D7C813B9BEE6649ABB4254CF8"
+    }
+  ],
+  "form": {
+    "claimedAmount": {
+      "amount": 510.6,
+      "currency": "EUR"
+    },
+    "trip": {
+      "destinationCountry": "ES",
+      "bookingDate": "2022-07-31",
+      "returnDate": "2022-09-01",
+      "price": {
+        "amount": 1000.11,
+        "currency": "EUR"
+      },
+      "luggageDeliveryActualDate": "2022-12-24"
+    }
+  }
+}

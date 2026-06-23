@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Post Payment">
+    <test name="Post Payment Test">
+        <classes>
+            <class name="com.allianz.ta.vega.payment.PostPaymentTest"/>
+        </classes>
+    </test>
+
+    <test name="Post Payment Negative Test">
+        <classes>
+            <class name="com.allianz.ta.vega.payment.PostPaymentNegativeTest"/>
+        </classes>
+    </test>
+</suite>

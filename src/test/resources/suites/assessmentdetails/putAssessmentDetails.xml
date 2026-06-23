@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="PUT /assessmentdetails">
+    <test name="PUT Assessment Details Test">
+        <classes>
+            <class name="com.allianz.ta.vega.assessmentdetails.put.PutAssessmentDetailsTest"/>
+        </classes>
+    </test>
+
+    <test name="PUT Assessment Details Negative Test">
+        <classes>
+            <class name="com.allianz.ta.vega.assessmentdetails.put.PutAssessmentDetailsNegativeTest"/>
+        </classes>
+    </test>
+</suite>

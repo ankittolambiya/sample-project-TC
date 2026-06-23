@@ -1,0 +1,48 @@
+{
+  "contractNumber": "CLAATA100000135",
+  "circumstances": "Something happened",
+  "claimTypeCode": "MA",
+  "applicationChannel": "AC1",
+  "event": {
+    "eventCode": "XP137",
+    "eventDate": "2021-05-02",
+    "location": {
+      "countryCode": "ES",
+      "city": "Madrid"
+    }
+  },
+  "trip": {
+    "paymentMethod": "Visa"
+  },
+  "involvedPersons": [
+    {
+      "roles": [
+        "PH",
+        "IP",
+        "IN",
+        "BN"
+      ],
+      "personId": "V27BB9F391ADC9592FB7B4F89D1DB6AA4546C31192045E0C1543BBCD42F6C8F82EF5F27C0D7C813B9BEE6649ABB4254CF8"
+    }
+  ],
+  "form": {
+    "fields": [
+      {
+        "fieldName": "bookingDate",
+        "fieldValue": "2022-07-31"
+      },
+      {
+        "fieldName": "luggageDeliveryActualDate",
+        "fieldValue": "2022-07-31"
+      },
+      {
+        "fieldName": "claimedAmount",
+        "fieldValue": 100
+      },
+      {
+        "fieldName": "claimedAmountCurrency",
+        "fieldValue": "EUR"
+      }
+    ]
+  }
+}

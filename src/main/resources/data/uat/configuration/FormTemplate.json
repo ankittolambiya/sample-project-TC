@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft/2019-09/schema",
+  "title": "Form",
+  "description": "A form of travel claim",
+  "type": "object",
+  "properties": {
+    "claimedAmount": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "multipleOf": 0.1,
+          "minimum": 0.0,
+          "maximum": 1000.0
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 3
+        }
+      },
+      "required": ["amount", "currency"]
+    },
+    "trip": {
+      "type": "object",
+      "properties": {
+        "bookingDate": {
+          "format": "date"
+        },
+        "luggageDeliveryActualDate": {
+          "format": "date"
+        },
+        "destinationCountry": {
+          "enum": ["ES", "DE"]
+        }
+      },
+      "required": ["bookingDate"]
+    }
+  },
+  "required": ["claimedAmount", "trip"]
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Post scheduled-tasks">
+
+    <test name="Post scheduled-tasks Test">
+        <classes>
+            <class name="com.allianz.ta.vega.scheduledtasks.PostScheduledTasksTest"/>
+            <class name="com.allianz.ta.vega.scheduledtasks.PostScheduledTasksNegativeTest"/>
+            <class name="com.allianz.ta.vega.scheduledtasks.PostScheduledTasksNonFunctionalTest"/>
+        </classes>
+    </test>
+
+</suite>

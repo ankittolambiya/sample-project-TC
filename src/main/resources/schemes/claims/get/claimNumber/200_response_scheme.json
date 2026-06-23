@@ -1,0 +1,1122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "azClaimNumber": {
+      "type": "string"
+    },
+    "contractNumber": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contract": {
+      "type": "object",
+      "properties": {
+        "extContractNumber": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "intContractNumber": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "masterContractNumber": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "referencedContracts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "extContractNumber": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "intContractNumber": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "customerNumber": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "extContractNumber",
+              "intContractNumber",
+              "customerNumber"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "tripCostLimit": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "additionalProperties": false
+        },
+        "claimTypeCoverageLimit": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "additionalProperties": false
+        },
+        "benefitDetails": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "paymentLimits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "paymentLimitAmount": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "format": "double"
+                        },
+                        "currency": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "currency"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "amountLimitType": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "percentageAmount": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "format": "double"
+                    },
+                    "limitApplicationType": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "period": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "paymentLimitAmount",
+                    "amountLimitType",
+                    "percentageAmount",
+                    "limitApplicationType",
+                    "period"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "eventCode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "eventCode",
+                    "description"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "benefits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "benefitCode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "benefitCode",
+                    "description"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "paymentLimits",
+              "events",
+              "benefits"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "extContractNumber",
+        "intContractNumber",
+        "masterContractNumber",
+        "referencedContracts",
+        "benefitDetails",
+        "tripCostLimit",
+        "claimTypeCoverageLimit"
+      ],
+      "additionalProperties": false
+    },
+    "claimCreationDate": {
+      "type": "string"
+    },
+    "claimClosingDate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "circumstances": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "involvedPartiesCounts": {
+      "type": "object",
+      "properties": {
+        "numberOfInvolvedPersons": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numberOfInvolvedChildren": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "numberOfInvolvedPersons",
+        "numberOfInvolvedChildren"
+      ],
+      "additionalProperties": false
+    },
+    "additionalInsurance": {
+      "type": "object",
+      "properties": {
+        "existent": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "claimedAmount": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "claimType": {
+      "type": "object",
+      "properties": {
+        "claimTypeCode": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "claimTypeCode",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "subCoverageTypeCode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claimNotificationDateTime": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claimStatus": {
+      "type": "object",
+      "properties": {
+        "claimStatusCode": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "updateDate": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "claimStatusCode",
+        "description",
+        "updateDate"
+      ],
+      "additionalProperties": false
+    },
+    "claimSettlementType": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "eventDate": {
+          "type": "string"
+        },
+        "eventCode": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "countryCode": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "city": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "countryCode",
+            "city"
+          ],
+          "additionalProperties": false
+        },
+        "damagedVehicle": {
+          "type": "object",
+          "properties": {
+            "damageCost": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "currency": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "vehicleRent": {
+              "type": "object",
+              "properties": {
+                "pickUpDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "returnDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "liability": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "currency": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "damagedProperty": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "mainResidence": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "presenceRequired": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "eventDate",
+        "eventCode",
+        "description",
+        "location"
+      ],
+      "additionalProperties": false
+    },
+    "trip": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "purpose": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "departureDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "returnDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "destinationCountry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bookingDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "price": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "paymentMethod": {
+          "type": "string"
+        },
+        "cancellationDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cancellationFee": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "numberOfCancelledTickets": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "luggageDeliveryActualDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delayPeriod": {
+          "type": "object",
+          "properties": {
+            "duration": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "rebookingFee": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "type",
+        "purpose",
+        "paymentMethod",
+        "cancellationFee",
+        "numberOfCancelledTickets"
+      ],
+      "additionalProperties": false
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "properties": {
+          "documentType": {
+            "type": "string"
+          },
+          "documentLabel": {
+            "type": "string"
+          },
+          "documentId": {
+            "type": "string"
+          },
+          "documentName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uploadDateTime": {
+            "type": "string"
+          },
+          "deliveryMethod": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "direction": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "documentType",
+          "documentLabel",
+          "documentId",
+          "documentName",
+          "uploadDateTime",
+          "deliveryMethod",
+          "direction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "documentEvidences": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "properties": {
+          "documentType": {
+            "type": "string"
+          },
+          "documentLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "additionalInformation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "firstRequestedDateTime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "secondRequestedDateTime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "documentTemplateId": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "documentType",
+          "documentLabel",
+          "additionalInformation",
+          "firstRequestedDateTime",
+          "secondRequestedDateTime",
+          "documentTemplateId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "involvedPersons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "string"
+          },
+          "customerNumber": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "firstName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "maidenName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "birthDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "genderIdentity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Female",
+              "Male",
+              "Other",
+              "Undefined",
+              null
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "PH",
+                "IN",
+                "IJ",
+                "BN",
+                "FP",
+                "AG",
+                "BP",
+                "IP"
+              ]
+            }
+          },
+          "relationship": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "BusinessPartner",
+              "Companion",
+              "Grandparent",
+              "Spouse",
+              "Child",
+              "TravelCompanion",
+              "Relative",
+              "Parent",
+              "Other",
+              null
+            ]
+          },
+          "diagnoses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "conditionStartDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "firstDateOfDiagnosis": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "hospitalisation": {
+                  "type": "object",
+                  "properties": {
+                    "required": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "startDate": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ongoing": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "endDate": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "required",
+                    "startDate",
+                    "ongoing",
+                    "endDate"
+                  ],
+                  "additionalProperties": false
+                },
+                "stabilizedCondition": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "stabilizedConditionDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "medicalConsent": {
+                  "type": "object",
+                  "properties": {
+                    "provided": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "validFrom": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "provided",
+                    "validFrom"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "conditionStartDate",
+                "firstDateOfDiagnosis",
+                "hospitalisation",
+                "stabilizedCondition",
+                "stabilizedConditionDate",
+                "medicalConsent"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "vulnerability": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "CAP",
+                  "HEA",
+                  "LIF",
+                  "RES",
+                  null
+                ]
+              },
+              "comment": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "comment"
+            ],
+            "additionalProperties": false
+          },
+          "sanctioned": {
+            "type": "boolean"
+          },
+          "sanctionScreeningDate": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "personId",
+          "customerNumber",
+          "firstName",
+          "maidenName",
+          "lastName",
+          "birthDate",
+          "genderIdentity",
+          "roles",
+          "relationship",
+          "diagnoses",
+          "vulnerability",
+          "sanctioned",
+          "sanctionScreeningDate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "automationAssessment": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "DR",
+            "DE",
+            "DP",
+            "DF",
+            "DD",
+            "DA",
+            "DO",
+            null
+          ]
+        },
+        "feedback": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assessmentDetailId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "feedback",
+        "assessmentDetailId"
+      ],
+      "additionalProperties": false
+    },
+    "applicationChannel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9",
+        "AC10",
+        "UNDETERMINED_VALUE",
+        null
+      ]
+    },
+    "recourseInfo": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "productPackage": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": [
+            "string"
+          ]
+        },
+        "name": {
+          "type": [
+            "string"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "paymentTransactions": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "properties": {
+          "bookingType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "paymentStatus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "bookingType",
+          "paymentStatus"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "azClaimNumber",
+    "claimStatus",
+    "claimType",
+    "claimSettlementType",
+    "event",
+    "claimCreationDate",
+    "circumstances",
+    "trip",
+    "documents",
+    "documentEvidences",
+    "involvedPersons",
+    "involvedPartiesCounts",
+    "contract",
+    "automationAssessment",
+    "applicationChannel",
+    "recourseInfo",
+    "productPackage",
+    "paymentTransactions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,62 @@
+{
+  "contractNumber": "ES394454070T008",
+  "contractNumberType": "EXT",
+  "countryOfResidence": "ES",
+  "circumstances": "Any description of the claim",
+  "claimTypeCode": "ET",
+  "applicationChannel": "AC1",
+  "event": {
+    "eventCode": "XP027",
+    "eventDate": "2025-06-30",
+    "location": {
+      "countryCode": "ES",
+      "city": "Madrid"
+    }
+  },
+  "involvedPersons": [
+    {
+      "roles": [
+        "IJ",
+        "BN"
+      ],
+      "personId": "V2BF202798463D3699F1C41250C9DCE1063FBAD95D9BF3A1DF38C730D12D608282F5F27C0D7C813B9BEE6649ABB4254CF8",
+      "relationship": "Parent"
+    }
+  ],
+  "trip": {
+    "paymentMethod": "Mastercard"
+  },
+  "form": {
+    "fraudConsent": true,
+    "nonUsedTicketConsent": true,
+    "claimedAmount": {
+      "amount": 510.6,
+      "currency": "EUR"
+    },
+    "additionalInsurance": {
+      "existent": true,
+      "description": "Additional insurance information"
+    },
+    "trip": {
+      "bookingDate": "2022-07-31",
+      "cancellationDate": "2022-08-22"
+    },
+    "diagnosis": {
+      "name": "Vertigo",
+      "conditionStartDate": "2022-07-31",
+      "firstDateOfDiagnosis": "2022-09-01",
+      "similarMedicalCondition": true,
+      "hospitalisation": {
+        "required": true,
+        "startDate": "2022-07-31",
+        "ongoing": true,
+        "endDate": "2022-09-01"
+      },
+      "stabilizedCondition": true,
+      "stabilizedConditionDate": "2022-07-02",
+      "medicalConsent": {
+        "provided": true
+      }
+    }
+  }
+}

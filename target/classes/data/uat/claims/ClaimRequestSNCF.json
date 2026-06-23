@@ -1,0 +1,70 @@
+{
+  "contractNumber": "HS394188633",
+  "contractNumberType": "INT",
+  "claimTypeCode": "ZC",
+  "countryOfResidence": "HS",
+  "circumstances": "Luggage was damaged yet another time x3",
+  "applicationChannel": "AC6",
+  "event": {
+    "eventCode": "XP132",
+    "eventDate": "2023-04-25",
+    "location": {
+      "countryCode": "DE",
+      "city": "Amsterdam"
+    }
+  },
+  "trip": {
+    "paymentMethod": "Mastercard"
+  },
+  "involvedPersons": [
+    {
+      "roles": [
+        "IN",
+        "BN",
+        "FP",
+        "IJ"
+      ],
+      "personId": "V27B356777CF19D5934F4C8DCCCD615042B8AB2C1DA6200518F1B85BA15B9DAD70CCA0D8CA4B958094F62F0B236EABA69B"
+    }
+  ],
+  "form": {
+    "claimedAmount": {
+      "amount": 510.6,
+      "currency": "EUR"
+    },
+    "additionalInsurance": {
+      "existent": true,
+      "description": "Additional insurance information"
+    },
+    "trip": {
+      "destinationCountry": "ES",
+      "bookingDate": "2024-02-28",
+      "departureDate": "2024-03-01",
+      "returnDate": "2024-03-02",
+      "price": {
+        "amount": 1000.11,
+        "currency": "EUR"
+      },
+      "delayPeriod": {
+        "duration": 10
+      },
+      "travelers": [
+        {
+          "personId": "V27B356777CF19D5934F4C8DCCCD615042B8AB2C1DA6200518F1B85BA15B9DAD70CCA0D8CA4B958094F62F0B236EABA69B",
+          "tickets": [
+            {
+              "tripSegmentId": "V2B2B8F8D0173C34D835AF154EB17067C2EC807A014C9D841C7CAFFDCEFBB87430D8BE092DCDD78D687E0C0A91926CA5C5",
+              "ticketType": "SEMIFLEX",
+              "fareClass": "2",
+              "ticketPrice": {
+                "amount": 59,
+                "currency": "EUR"
+              },
+              "cancelled": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

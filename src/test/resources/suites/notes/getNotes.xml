@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Get Notes">
+
+    <test name="Get Notes Test">
+        <classes>
+            <class name="com.allianz.ta.vega.notes.get.GetClaimNotesTest"/>
+            <class name="com.allianz.ta.vega.notes.get.GetClaimNotesNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>

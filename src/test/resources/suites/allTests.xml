@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Travel claims mgmt Tests" >
+
+    <suite-files>
+        <suite-file path="claims/postClaims.xml"/>
+        <suite-file path="claims/getClaims.xml"/>
+        <suite-file path="claims/transitClaims.xml"/>
+        <suite-file path="claims/patchClaims.xml"/>
+        <suite-file path="claims/searchClaims.xml"/>
+        <suite-file path="document/postDocumentUploadLink.xml"/>
+        <suite-file path="document/uploadDocument.xml"/>
+        <suite-file path="document/getDocumentDownloadLink.xml"/>
+        <suite-file path="document/downloadDocument.xml"/>
+        <suite-file path="documentrequirements/getDocumentRequirements.xml"/>
+        <suite-file path="draftdoc/postDraftDocUploadLink.xml"/>
+        <suite-file path="draftdoc/uploadDraftDoc.xml"/>
+        <suite-file path="draftdoc/getDraftDocDownloadLink.xml"/>
+        <suite-file path="draftdoc/downloadDraftDoc.xml"/>
+        <suite-file path="draftdoc/deleteDraftDoc.xml"/>
+        <suite-file path="draftdoc/transitionDraftDoc.xml"/>
+        <suite-file path="notes/postNotes.xml"/>
+        <suite-file path="notes/getNotes.xml"/>
+        <suite-file path="scheduledtask/scheduledTasks.xml"/>
+        <suite-file path="communication/postCommunication.xml"/>
+        <suite-file path="payment/postPayment.xml"/>
+        <suite-file path="documenttype/postDocumentType.xml"/>
+        <suite-file path="assessmentdetails/postAssessmentDetails.xml"/>
+        <suite-file path="assessmentdetails/putAssessmentDetails.xml"/>
+    </suite-files>
+
+    <listeners>
+        <listener class-name="com.allianz.ta.zephyr.listeners.ZephyrReportingListener"/>
+        <listener class-name="com.allianz.utils.listeners.AllureListener"/>
+    </listeners>
+
+</suite>

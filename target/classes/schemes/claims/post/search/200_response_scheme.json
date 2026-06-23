@@ -1,0 +1,179 @@
+{
+  "type": "array",
+  "minItems": 0,
+  "items": {
+    "type": "object",
+    "properties": {
+      "azClaimNumber": {
+        "type": "string"
+      },
+      "contractNumber": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "bpContractNumber": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "claimType": {
+        "type": "object",
+        "properties": {
+          "claimTypeCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "claimTypeCode",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "claimStatus": {
+        "type": "object",
+        "properties": {
+          "claimStatusCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updateDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "claimStatusCode",
+          "updateDate",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "event": {
+        "type": "object",
+        "properties": {
+          "eventDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "eventCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "eventDate",
+          "eventCode"
+        ],
+        "additionalProperties": false
+      },
+      "paymentTransactions": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+          "type": "object",
+          "properties": {
+            "accountingDate": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "paymentTransactionAmount": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "currency": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "amountType": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bookingType": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "paidDate": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "paymentStatus": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "claimCreationDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "claimClosingDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "azClaimNumber",
+      "contractNumber",
+      "bpContractNumber",
+      "paymentTransactions",
+      "claimType",
+      "claimStatus",
+      "event",
+      "claimCreationDate"
+    ],
+    "additionalProperties": false
+  },
+  "$schema": "http://json-schema.org/draft-04/schema#"
+}

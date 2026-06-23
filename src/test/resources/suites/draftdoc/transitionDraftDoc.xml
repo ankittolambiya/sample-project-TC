@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Transition Draft document">
+
+    <test name="Transition Draft document test">
+        <classes>
+            <class name="com.allianz.ta.vega.draftdoc.transition.DraftDocTransitionTest"/>
+            <class name="com.allianz.ta.vega.draftdoc.transition.DraftDocTransitionNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>

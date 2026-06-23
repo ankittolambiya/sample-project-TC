@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "DocumentTemplatesResponse",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "documentTemplateId",
+      "type",
+      "description",
+      "required",
+      "allowedExtensions"
+    ],
+    "properties": {
+      "documentTemplateId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "type": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "required": {
+        "type": "boolean"
+      },
+      "allowedExtensions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      }
+    },
+    "additionalProperties": false
+  }
+}
+

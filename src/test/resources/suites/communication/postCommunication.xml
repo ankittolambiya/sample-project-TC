@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Post communication">
+
+    <test name="Post communication Test">
+        <classes>
+            <class name="com.allianz.ta.vega.communication.PostCommunicationTest"/>
+            <class name="com.allianz.ta.vega.communication.PostCommunicationNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>

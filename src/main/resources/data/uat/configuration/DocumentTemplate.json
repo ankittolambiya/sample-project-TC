@@ -1,0 +1,16 @@
+{
+  "type": "HSPTB",
+  "description": "Test automation document template",
+  "required": false,
+  "allowedExtensions": [
+    "tif",
+    "jpg",
+    "jpeg",
+    "png",
+    "pdf",
+    "doc",
+    "docx",
+    "rtf",
+    "txt"
+  ]
+}

@@ -1,0 +1,17 @@
+[
+
+/*
+IF contract category is "OP" (Open policy),
+AND `applicationChannel` is NOT in ["AC6", "AC7"] OR does NOT exists,
+AND `productPackageId` is NOT provided,
+THEN return a validation error
+*/
+    $contractCategory = "OP"
+    and ($not(applicationChannel in ["AC6", "AC7"]) or $not($exists(applicationChannel)))
+    and ($not($exists(productPackageId)) or $not($boolean(productPackageId))) ?
+    {
+        "invalidParameter": "productPackageId",
+        "validationRule": "Must be provided for this application channel"
+    }
+
+]

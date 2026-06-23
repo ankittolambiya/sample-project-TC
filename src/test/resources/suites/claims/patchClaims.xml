@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="PATCH /azClaimNumber">
+
+    <test name="Patch Claims Test">
+        <classes>
+            <class name="com.allianz.ta.vega.claims.patch.PatchClaimTest"/>
+        </classes>
+    </test>
+
+    <test name="Patch Claims Negative Test">
+        <classes>
+            <class name="com.allianz.ta.vega.claims.patch.PatchClaimNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>

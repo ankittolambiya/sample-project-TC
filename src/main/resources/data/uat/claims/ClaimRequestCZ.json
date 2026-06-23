@@ -1,0 +1,54 @@
+{
+  "contractNumber": "CZ409991758",
+  "contractNumberType": "INT",
+  "bpContractNumber": "CZ409991758",
+  "countryOfResidence": "CZ",
+  "circumstances": "Something happened",
+  "claimTypeCode": "RT",
+  "applicationChannel": "AC6",
+  "productPackageId": "CZ393805276001",
+  "event": {
+    "eventCode": "XP003",
+    "eventDate": "2022-05-02",
+    "location": {
+      "countryCode": "ES",
+      "city": "Madrid"
+    }
+  },
+  "trip": {
+    "paymentMethod": "Visa"
+  },
+  "involvedPersons": [
+    {
+      "roles": [
+        "IN",
+        "IJ",
+        "BN",
+        "FP"
+      ],
+      "relationship": "Child",
+      "personId": "V27BB9F391ADC9592FB7B4F89D1DB6AA4546C31192045E0C1543BBCD42F6C8F82EF5F27C0D7C813B9BEE6649ABB4254CF8"
+    }
+  ],
+  "form": {
+    "claimedAmount": {
+      "amount": 510.6,
+      "currency": "EUR"
+    },
+    "trip": {
+      "destinationCountry": "ES",
+      "bookingDate": "2022-07-31",
+      "departureDate": "2022-08-31",
+      "returnDate": "2022-09-01",
+      "cancellationDate": "2022-09-01",
+      "price": {
+        "amount": 1000.11,
+        "currency": "EUR"
+      }
+    },
+    "additionalInsurance": {
+      "existent": false,
+      "description": "Additional insurance information"
+    }
+  }
+}

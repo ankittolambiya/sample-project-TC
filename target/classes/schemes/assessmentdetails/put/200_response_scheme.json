@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "DR",
+        "DE",
+        "DP",
+        "DF",
+        "DD",
+        "DA",
+        "DO"
+      ]
+    },
+    "feedback": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "status",
+    "feedback"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,260 @@
+{
+    "classId": "com.cislapi.coreinsurance.core.claim.Claim",
+    "claimClass": $claimClass,
+    "lossType": $lossType,
+    "lossCause": $lossCause,
+    "contractNumber": $contractNumber,
+    "insuredProperties": [$map(form.insuredLuggage, function($insuredLuggage) {
+            {
+                "classId": "com.cislapi.coreinsurance.core.property.InsuredProperty",
+                "property": {
+                    "classId": "com.cislapi.coreinsurance.core.property.MiscProperty",
+                    "extEntity": {
+                        "classId": "com.cislapi.coreinsurance.ext.extproperty.ExtLuggage",
+                        "category": $insuredLuggage.luggageCategory,
+                        "luggageItems": [
+                            $insuredLuggage.luggageItem
+                        ],
+                        "numberOfLuggageItems": $insuredLuggage.numberOfItems,
+                        "owner": $insuredLuggage.itemOwner,
+                        "purchaseDate": $insuredLuggage.purchaseDate != null ? $insuredLuggage.purchaseDate,
+                        "purchasePeriod": $insuredLuggage.purchasePeriod != null ? $insuredLuggage.purchasePeriod,
+                        "purchasePrice": $exists($insuredLuggage.price.currency) and $exists($insuredLuggage.price.amount) ? $insuredLuggage.price.currency & ' ' & $insuredLuggage.price.amount : null
+                    },
+                    "propertyType": $insuredLuggage.luggageItem
+                }
+            }
+        })],
+    "externalContractNumber": $bpContractNumber ? $bpContractNumber : null,
+    "externalReferences": $bpContractNumber ? [
+        {
+            "classId": "com.cislapi.coreinsurance.core.datamanagement.ExternalReference",
+            "referenceId": $bpContractNumber,
+            "referenceType": "GC"
+        }
+    ] : [],
+    "creationDateTime": $now("[Y]-[M01]-[D01]T[H01]:[m01]:[s01]+00:00"),
+    "lossDateTime": event.eventDate & 'T00:00:00+00:00',
+    "lossEventLocation": {
+        "classId": "com.cislapi.coreinsurance.core.contact.Address",
+        "countryCode": event.location.countryCode,
+        "city": event.location.city
+    },
+    "lossEventDescriptions": [
+        {
+            "classId": "com.cislapi.coreinsurance.core.claim.LossEventDescription",
+            "description": circumstances,
+            "notificationChannelType": applicationChannel
+        }
+    ],
+    "parties": [
+        involvedPersons.{
+            "classId": "com.cislapi.coreinsurance.core.person.Person",
+            "self": personId,
+            "roles": [
+                {
+                    "classId": "com.cislapi.coreinsurance.core.claim.InvolvedParty",
+                    "claimRole": $boolean(relationship) ? [roles, relationship] : [roles]
+                }
+            ],
+            "extEntity": "VER" in roles and $$.form.diagnosis ?
+
+            {
+                "classId": "com.cislapi.coreinsurance.ext.extperson.ExtPerson",
+                "diagnoses": [
+                    {
+                        "classId": "com.cislapi.coreinsurance.core.medication.Diagnosis",
+                        "description": $$.form.diagnosis.name,
+                        "initialEncounterDate": $$.form.diagnosis.conditionStartDate,
+                        "extEntity": {
+                            "classId": "com.cislapi.coreinsurance.ext.extmedication.ExtDiagnosis",
+                            "preExistingCondition": $exists($$.form.diagnosis.similarMedicalCondition) ?
+                             $$.form.diagnosis.similarMedicalCondition ? "C" : "N",
+                            "isHospitalizationRequired": $$.form.diagnosis.hospitalisation.required,
+                            "firstOccurenceDate": $$.form.diagnosis.firstDateOfDiagnosis,
+                            "isMedicalConsent": $$.form.diagnosis.medicalConsent.provided,
+                            "medicalConsentValidFrom": $exists($$.form.diagnosis.medicalConsent.provided) ?
+                   $$.form.diagnosis.medicalConsent.provided ?
+                                      $now("[Y]-[M01]-[D01]"),
+                            "isConditionStabilized": $$.form.diagnosis.stabilizedCondition,
+                            "conditionDate": $$.form.diagnosis.stabilizedConditionDate,
+                            "hospitalizationInterval": $$.form.diagnosis.hospitalisation.startDate or $$.form.diagnosis.hospitalisation.endDate ? {
+                                "classId": "com.cislapi.coreinsurance.base.types.Interval",
+                                "startDateTime": $$.form.diagnosis.hospitalisation.startDate ? $$.form.diagnosis.hospitalisation.startDate & 'T00:00:00+00:00',
+                                "endDateTime": $$.form.diagnosis.hospitalisation.endDate ? $$.form.diagnosis.hospitalisation.endDate & 'T00:00:00+00:00'
+                            },
+                            "isHospitalizationOngoing": $$.form.diagnosis.hospitalisation.ongoing
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "extEntity": {
+        "classId": "com.cislapi.coreinsurance.ext.extclaim.ExtClaim",
+        "productPackage": $productPackageId,
+        "totalClaimedAmount": form.claimedAmount.currency and form.claimedAmount.amount ? form.claimedAmount.currency & ' ' & form.claimedAmount.amount,
+        "vehicleDamageCost": form.damagedVehicle.damageCost.currency and form.damagedVehicle.damageCost.amount ? form.damagedVehicle.damageCost.currency & ' ' & form.damagedVehicle.damageCost.amount,
+        "voyage": {
+            "classId": "com.cislapi.coreinsurance.core.voyage.Voyage",
+            "bookingDate": form.trip.bookingDate,
+            "departureDate": form.trip.departureDate,
+            "arrivalDate": form.trip.returnDate,
+            "cancellationDate": form.trip.cancellationDate,
+            "destinations": form.trip.destinationCountry ? [
+                {
+                    "classId": "com.cislapi.coreinsurance.core.voyage.VoyageLeg",
+                    "country": form.trip.destinationCountry
+                }
+            ],
+            "extEntity": {
+                "classId": "com.cislapi.coreinsurance.ext.extvoyage.ExtVoyage",
+                "luggageDeliveryDateTime": form.trip.luggageDeliveryActualDate,
+                "paymentMethod": trip.paymentMethod,
+                "price": form.trip.price.currency and form.trip.price.amount ? form.trip.price.currency & ' ' & form.trip.price.amount,
+                "rebookingFee": form.trip.rebookingFee.currency and form.trip.rebookingFee.amount ? form.trip.rebookingFee.currency & ' ' & form.trip.rebookingFee.amount,
+                "delayHour": form.trip.delayPeriod.duration
+            }
+        }
+    },
+    "claimQuestions": form.additionalInsurance or form.damagedProperty or automationConsent ? [
+        $boolean(form.additionalInsurance) ?
+        {
+            "classId": "com.cislapi.coreinsurance.core.questions.DecisionQuestion",
+            "self": "V2DFEF509EDBAEA09532A0C21E5D7175333FC1C6C48B545788762DDF0EA112606F4BA6FF63062AAFDC536D2ECF396C7B42",
+            "questionCode": "ADDITIONALINSUR",
+            "subQuestions": [
+       $exists(form.additionalInsurance.existent) ?
+                {
+                    "classId": "com.cislapi.coreinsurance.core.questions.DecisionQuestion",
+                    "self": "V25654545C116742875AAB38C9FFFCB4EB3FC1C6C48B545788762DDF0EA112606F4BA6FF63062AAFDC536D2ECF396C7B42",
+                    "questionCode": "ADDITIONALINSURFLG",
+                    "answers": [
+                        {
+                            "classId": "com.cislapi.coreinsurance.core.questions.BooleanAnswer",
+                            "answer": form.additionalInsurance.existent
+                        }
+                    ]
+                },
+       $exists(form.additionalInsurance.description) ?
+                {
+                    "classId": "com.cislapi.coreinsurance.core.questions.DecisionQuestion",
+                    "self": "V2D49117C12FB5BFCD1477E4261043244F3FC1C6C48B545788762DDF0EA112606F4BA6FF63062AAFDC536D2ECF396C7B42",
+                    "questionCode": "ADDITIONALINSURDET",
+                    "answers": [
+                        {
+                            "classId": "com.cislapi.coreinsurance.core.questions.TextAnswer",
+                            "answer": form.additionalInsurance.description
+                        }
+                    ]
+                }
+            ]
+        },
+        $boolean(form.damagedProperty) ?
+        {
+            "classId": "com.cislapi.coreinsurance.core.questions.DecisionQuestion",
+            "questionCode": "PROPERTYDETAILS",
+            "self": "V2224734A76529FE9827246F3A896448113FC1C6C48B545788762DDF0EA112606F4BA6FF63062AAFDC536D2ECF396C7B42",
+            "subQuestions": [
+       $exists(form.damagedProperty.address) ?
+                {
+                    "classId": "com.cislapi.coreinsurance.core.questions.DecisionQuestion",
+                    "questionCode": "PROPERTYADDRESS",
+                    "self": "V26859929DA06E721ECD732830E34C1A5C3FC1C6C48B545788762DDF0EA112606F4BA6FF63062AAFDC536D2ECF396C7B42",
+                    "answers": [
+                        {
+                            "classId": "com.cislapi.coreinsurance.core.questions.TextAnswer",
+                            "answer": form.damagedProperty.address
+                        }
+                    ]
+                },
+       $exists(form.damagedProperty.mainResidence) ?
+                {
+                    "classId": "com.cislapi.coreinsurance.core.questions.DecisionQuestion",
+                    "questionCode": "MAINPROPERTY",
+                    "self": "V2C8C079327064B1123213510E9A26F0753FC1C6C48B545788762DDF0EA112606F4BA6FF63062AAFDC536D2ECF396C7B42",
+                    "answers": [
+                            {
+                            "classId": "com.cislapi.coreinsurance.core.questions.BooleanAnswer",
+                            "answer": form.damagedProperty.mainResidence
+                            }
+                    ]
+                },
+       $exists(form.damagedProperty.presenceRequired) ?
+                {
+                    "classId": "com.cislapi.coreinsurance.core.questions.DecisionQuestion",
+                    "questionCode": "PRESENCEREQUIRED",
+                    "self": "V29A7BAED154F440FE1C90FF9F7D11D0423FC1C6C48B545788762DDF0EA112606F4BA6FF63062AAFDC536D2ECF396C7B42",
+                    "answers": [
+                            {
+                            "classId": "com.cislapi.coreinsurance.core.questions.BooleanAnswer",
+                            "answer": form.damagedProperty.presenceRequired
+                            }
+                    ]
+                }
+            ]
+        },
+        $boolean(automationConsent) ?
+        {
+            "classId": "com.cislapi.coreinsurance.core.questions.DecisionQuestion",
+            "self": "V2CA7B6F5511BA683FD3FC4DB6D47F977DCED42DB9B6D194413EFE331A206FBD90EC167471BF327AE9E6547194D838E2D8",
+            "questionCode": "AICONSENT",
+            "subQuestions": [
+                $exists(automationConsent.provided) ?
+                {
+                    "classId": "com.cislapi.coreinsurance.core.questions.DecisionQuestion",
+                    "self": "V2938982B84F2FE0E5B96BFC2FCCD5A8C0CED42DB9B6D194413EFE331A206FBD90EC167471BF327AE9E6547194D838E2D8",
+                    "questionCode": "CONSENTRESPONSE",
+                    "answers": [
+                        {
+                            "classId": "com.cislapi.coreinsurance.core.questions.BooleanAnswer",
+                            "answer": automationConsent.provided
+                        }
+                    ]
+                },
+                $exists(automationConsent.consentDate) ?
+                {
+                    "classId": "com.cislapi.coreinsurance.core.questions.DecisionQuestion",
+                    "self": "V2105055DA41ADB1E686C3417FF6CC784DCED42DB9B6D194413EFE331A206FBD90EC167471BF327AE9E6547194D838E2D8",
+                    "questionCode": "CONSENTDATE",
+                    "answers": [
+                        {
+                            "classId": "com.cislapi.coreinsurance.core.questions.TextAnswer",
+                            "answer": automationConsent.consentDate
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "contract": $boolean(form.damagedVehicle.vehicleRent.liability) ? {
+        "classId": "com.cislapi.coreinsurance.core.contract.Contract",
+        "coverageList": [
+            {
+                "classId": "com.cislapi.coreinsurance.core.contract.Coverage",
+                "extEntity": {
+                    "classId": "com.cislapi.coreinsurance.ext.extcontract.ExtCoverage",
+                    "maximumLiabilityAmount": form.damagedVehicle.vehicleRent.liability.currency and form.damagedVehicle.vehicleRent.liability.amount ? form.damagedVehicle.vehicleRent.liability.currency & ' ' & form.damagedVehicle.vehicleRent.liability.amount
+                }
+            }
+        ]
+    },
+    "coreAssignments": $boolean(form.damagedVehicle.vehicleRent) ? [
+        {
+            "classId": "com.cislapi.coreinsurance.core.claim.GenericAssignment",
+            "extEntity": {
+                "classId": "com.cislapi.coreinsurance.ext.extclaim.ExtGenericAssignment",
+                "rentalInformation": {
+                    "classId": "com.cislapi.coreinsurance.ext.extclaim.ExtRentalInformation",
+                    "rentalStations": [
+                        {
+                            "classId": "com.cislapi.coreinsurance.ext.extvehicle.ExtRentalStation",
+                            "pickUpDateTime": form.damagedVehicle.vehicleRent.pickUpDate ? form.damagedVehicle.vehicleRent.pickUpDate & 'T00:00:00+00:00',
+                            "returnDateTime": form.damagedVehicle.vehicleRent.returnDate ? form.damagedVehicle.vehicleRent.returnDate & 'T00:00:00+00:00'
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

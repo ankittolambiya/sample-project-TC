@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["DR", "DE", "DP", "DF", "DD", "DA", "DO"]
+    },
+    "feedback": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessmentDetailId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 254
+    }
+  },
+  "required": ["status", "feedback", "assessmentDetailId"],
+  "additionalProperties": false
+}

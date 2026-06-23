@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Document Upload Link">
+
+    <test name="Post document upload link">
+        <classes>
+            <class name="com.allianz.ta.vega.document.uploadlink.PostDocumentUploadLinkTest"/>
+            <class name="com.allianz.ta.vega.document.uploadlink.PostDocumentUploadNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>
